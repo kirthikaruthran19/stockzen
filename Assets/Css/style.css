@@ -1,0 +1,61 @@
+body {
+  font-family: 'Poppins', sans-serif;
+}
+.logo {
+  font-family: 'Sora', sans-serif;
+}
+
+
+:root {
+  --theme-color: #2563eb;
+}
+
+.theme-bg {
+  background: var(--theme-color);
+}
+
+.dark {
+  background: #111827;
+  color: white;
+}
+
+.dark .bg-white {
+  background: #1f2937;
+}
+
+.dark .border {
+  border-color: #374151;
+}
+
+.dark input,
+.dark select {
+  background: #111827;
+  color: white;
+}
+.theme-bg {
+  background: var(--theme-color);
+}
+ html,
+  body {
+    overflow-x: hidden;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  @media (max-width: 640px) {
+
+    h1 {
+      font-size: 1.5rem !important;
+    }
+
+    h2 {
+      font-size: 1.2rem !important;
+    }
+
+    .text-4xl {
+      font-size: 1.8rem !important;
+    }
+
+  }

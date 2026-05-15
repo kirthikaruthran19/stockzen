@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Supermarket Management System</title>
+  <!-- TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!--css file-->
+  <link rel="stylesheet" href="./Assets/Css/style.css">
+  <!--css-->
+  <link rel="stylesheet" href="./Assets/Css/style.css">
+</head>
+
+<body>
+
+  <!-- ================= FIXED SIDEBAR ================= -->
+
+  <aside id="sidebar" class=" fixed top-0 left-0 z-50 h-screen w-72 bg-blue-900 text-white p-5 shadow-2xl overflow-y-auto
+                     transform transition-transform duration-300 -translate-x-full lg:translate-x-0  ">
+    <!-- LOGO -->
+
+    <!-- ================= BRAND LOGO ================= -->
+
+    <div class="flex items-center gap-3 overflow-hidden">
+
+
+
+      <!-- TEXT -->
+      <div class="overflow-hidden">
+
+        <h1 class=" logo text-3xl md:text-4xl font-extrabold
+      bg-gradient-to-r from-cyan-300 via-purple-500 to-purple-700
+      bg-clip-text text-transparent
+      truncate">
+          StockZen
+        </h1>
+
+        <p class="text-[10px] md:text-xs lg:text-sm font-bold
+      uppercase tracking-[3px]
+      text-white truncate">
+          Smart Inventory <br> Platform
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- MENU -->
+    <ul class="space-y-4 text-base lg:text-lg xl:text-2xl font-medium mt-4">
+
+      <!-- DASHBOARD -->
+      <li>
+
+        <button onclick="showSection('dashboardSection', this)"
+          class="sidebar-btn w-full flex items-center gap-3 hover:bg-blue-700 px-4 py-4 rounded-2xl transition">
+
+          📊 Dashboard
+
+        </button>
+
+      </li>
+
+      <!-- PRODUCTS -->
+      <li>
+
+        <button onclick="showSection('productSection', this)"
+          class="sidebar-btn w-full flex items-center gap-3 hover:bg-blue-700 px-4 py-4 rounded-2xl transition">
+
+          📦 Products
+
+        </button>
+
+      </li>
+
+      <!-- REPORTS -->
+      <li>
+
+        <button onclick="showSection('reportsSection', this)"
+          class="sidebar-btn w-full flex items-center gap-3 hover:bg-blue-700 px-4 py-4 rounded-2xl transition">
+
+          📈 Reports
+
+        </button>
+
+      </li>
+
+      <!-- SETTINGS -->
+      <li>
+
+        <button onclick="showSection('settingsSection', this)"
+          class="sidebar-btn w-full flex items-center gap-3 hover:bg-blue-700 px-4 py-4 rounded-2xl transition">
+
+          ⚙️ Settings
+
+        </button>
+
+      </li>
+
+    </ul>
+  </aside>
+  <button onclick="toggleSidebar()" class="fixed top-4 left-4 z-[60]
+  lg:hidden
+  bg-blue-700 text-white
+  p-3 rounded-xl shadow-xl">
+
+    ☰
+
+  </button>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main class="lg:ml-64 min-h-screen p-3 sm:p-4 lg:p-6 overflow-x-hidden">
+
+    <!-- ================= NAVBAR ================= -->
+    <section id="dashboardSection">
+      <div class="bg-white rounded-2xl shadow p-5 flex flex-col xl:flex-row gap-5 xl:justify-between xl:items-center">
+
+        <!-- LEFT -->
+        <div>
+
+          <h2 class="text-2xl lg:text-4xl font-bold">
+           StockZen Dashboard
+          </h2>
+
+          <p class="text-gray-500 mt-2">
+            Manage products, billing and reports
+          </p>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-4 w-full xl:w-auto">
+
+          <!-- GLOBAL SEARCH -->
+          <div class="relative w-full lg:w-80">
+
+            <input type="text" id="searchInput" placeholder="🔍 Global Search..." onkeyup="globalSearch()"
+              class="border border-gray-300 px-5 py-3 rounded-xl outline-none w-full focus:ring-2 focus:ring-blue-500 w-full" />
+
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <button onclick="showNotifications()"
+            class="relative bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-5 py-3 rounded-xl font-semibold whitespace-nowrap">
+
+            🔔 Notifications
+
+            <span id="notificationCount"
+              class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 flex items-center justify-center rounded-full">
+
+              0
+
+            </span>
+
+          </button>
+
+          <!-- LIVE DATE & TIME -->
+          <div class="bg-blue-100 text-blue-700 px-5 py-3 rounded-xl font-semibold whitespace-nowrap text-center">
+
+            <div id="liveDate"></div>
+
+            <div id="liveTime" class="text-lg font-bold"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= DASHBOARD CARDS ================= -->
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-7 gap-6 mt-6">
+
+        <!-- Total Products -->
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Total Products
+          </p>
+
+          <h2 id="totalProducts" class="text-4xl font-bold mt-3">
+            0
+          </h2>
+
+        </div>
+
+        <!-- Total Stock -->
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Total Stock
+          </p>
+
+          <h2 id="totalStock" class="text-4xl font-bold mt-3">
+            0
+          </h2>
+
+        </div>
+
+        <!-- Available Products -->
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Available
+          </p>
+
+          <h2 id="availableProducts" class="text-4xl font-bold mt-3 text-green-600">
+            0
+          </h2>
+
+        </div>
+        <!-- Expire Soon -->
+
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Expire Soon
+          </p>
+
+          <h2 id="expireSoon" class="text-4xl font-bold mt-3 text-orange-600">
+
+            0
+
+          </h2>
+
+        </div>
+
+
+
+        <!-- Expired Products -->
+
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Expired Products
+          </p>
+
+          <h2 id="expiredProducts" class="text-4xl font-bold mt-3 text-purple-600">
+
+            0
+
+          </h2>
+
+        </div>
+
+        <!-- Low Stock -->
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Low Stock
+          </p>
+
+          <h2 id="lowStock" class="text-4xl font-bold mt-3 text-orange-500">
+            0
+          </h2>
+
+        </div>
+
+        <!-- Out Of Stock -->
+        <div class="bg-white rounded-2xl shadow p-6">
+
+          <p class="text-gray-500">
+            Out Of Stock
+          </p>
+
+          <h2 id="outOfStock" class="text-4xl font-bold mt-3 text-red-500">
+            0
+          </h2>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= CHARTS SECTION ================= -->
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-8">
+
+        <!-- CATEGORY -->
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+          <h2 class="text-3xl font-bold mb-4">
+             Category Split
+          </h2>
+
+          <div class="w-full overflow-hidden">
+
+            <canvas id="categoryChart" class="w-full max-h-[350px]"></canvas>
+
+          </div>
+
+        </div>
+
+        <!-- INVENTORY -->
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+          <h2 class="text-3xl font-bold mb-4">
+             Inventory Status
+          </h2>
+
+          <div class="w-full overflow-hidden">
+
+            <canvas id="inventoryChart" class="w-full max-h-[350px]"></canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= PRODUCT SECTION ================= -->
+    <section id="productSection" class="hidden">
+      <div class="bg-white rounded-2xl shadow mt-8 p-4 sm:p-6">
+
+        <!-- HEADER -->
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 mb-8">
+
+          <!-- TITLE -->
+          <div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold">
+               Product Management
+            </h2>
+
+            <p class="text-gray-500 mt-2 text-sm sm:text-base">
+              Modern Inventory Management System
+            </p>
+
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+
+            <!-- ADD BUTTON -->
+            <button onclick="openProductModal()"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl whitespace-nowrap w-full sm:w-auto">
+
+              + Add Product
+
+            </button>
+
+            <!-- EXPORT BUTTON -->
+            <button onclick="exportProductsCSV()"
+              class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl whitespace-nowrap w-full sm:w-auto">
+
+              Export CSV
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- FILTERS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-8">
+
+          <input type="text" id="productSearch" onkeyup="renderProducts()"
+            placeholder="🔍 Search Product / Supplier / SKU..."
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+          <!-- GST FILTER -->
+          <select id="filterGST" onchange="renderProducts()"
+            class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Filter GST
+            </option>
+
+            <option value="0">0%</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18">18%</option>
+            <option value="28">28%</option>
+
+          </select>
+
+          <!-- STATUS FILTER -->
+          <select id="filterStatus" onchange="renderProducts()"
+            class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Filter Status
+            </option>
+
+            <option value="Available">
+              Available
+            </option>
+
+            <option value="Low Stock">
+              Low Stock
+            </option>
+
+            <option value="Out Of Stock">
+              Out Of Stock
+            </option>
+
+          </select>
+
+          <!-- PRICE FILTER -->
+          <select id="filterPrice" onchange="renderProducts()"
+            class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Filter Price
+            </option>
+
+            <option value="">
+              All
+            </option>
+
+            <option value="low">
+              Low Price
+            </option>
+
+            <option value="medium">
+              Medium Price
+            </option>
+
+            <option value="high">
+              High Price
+            </option>
+
+          </select>
+
+          <!-- CATEGORY FILTER -->
+          <select id="filterCategory" onchange="renderProducts()"
+            class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Filter Category
+            </option>
+
+            <option value="">
+              All Categories
+            </option>
+
+            <option value="Groceries">
+              Groceries
+            </option>
+
+            <option value="Bakery">
+              Bakery
+            </option>
+
+            <option value="Beverages">
+              Beverages
+            </option>
+
+            <option value="Snacks">
+              Snacks
+            </option>
+
+            <option value="Dairy Products">
+              Dairy Products
+            </option>
+
+            <option value="Frozen Foods">
+              Frozen Foods
+            </option>
+
+            <option value="Fruits & Vegetables">
+              Fruits & Vegetables
+            </option>
+
+            <option value="Personal Care">
+              Personal Care
+            </option>
+
+            <option value="Household Items">
+              Household Items
+            </option>
+
+            <option value="Stationery">
+              Stationery
+            </option>
+
+            <option value="Electronics">
+              Electronics
+            </option>
+
+            <option value="Clothing">
+              Clothing
+            </option>
+
+            <option value="Kitchen Items">
+              Kitchen Items
+            </option>
+
+            <option value="Pet Supplies">
+              Pet Supplies
+            </option>
+
+            <option value="Health & Wellness">
+              Health & Wellness
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="overflow-auto rounded-2xl border">
+
+          <table class="min-w-full text-center table-auto">
+
+            <thead class="sticky top-0 z-10">
+
+              <tr class="bg-blue-600 text-white whitespace-nowrap">
+
+                <th class="p-3 lg:p-4">SKU</th>
+                <th class="p-3 lg:p-4">Barcode</th>
+                <th class="p-3 lg:p-4">Invoice No</th>
+                <th class="p-3 lg:p-4">Supplier</th>
+                <th class="p-3 lg:p-4">Product</th>
+                <th class="p-3 lg:p-4">Category</th>
+                <th class="p-3 lg:p-4">Price</th>
+                <th class="p-3 lg:p-4">GST</th>
+                <th class="p-3 lg:p-4">MFD</th>
+                <th class="p-3 lg:p-4">Expiry</th>
+                <th class="p-3 lg:p-4">Quantity</th>
+                <th class="p-3 lg:p-4">Unit</th>
+                <th class="p-3 lg:p-4">Status</th>
+                <th class="p-3 lg:p-4">Actions</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="productTable"></tbody>
+
+          </table>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPORT SECTION ================= -->
+
+    <section id="reportsSection" class="hidden mt-8 bg-white rounded-2xl shadow p-6">
+
+      <!-- HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
+
+        <div>
+
+          <h2 class="text-3xl font-bold">
+             Reports Center
+          </h2>
+
+          <p class="text-gray-500 mt-2">
+            Inventory analytics and report management
+          </p>
+
+        </div>
+
+        <!-- EXPORT BUTTONS -->
+        <div class="flex flex-wrap gap-3">
+
+          <button onclick="window.print()" class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-xl">
+
+            Export PDF
+
+          </button>
+
+          <button onclick="exportReportsCSV()" class="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-xl">
+
+            Export CSV
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- REPORT CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+        <!-- SUPPLIERS -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+
+          <p class="text-blue-600 font-semibold">
+            Suppliers
+          </p>
+
+          <h2 id="reportSuppliers" class="text-4xl font-bold mt-3 text-blue-700">
+
+            0
+
+          </h2>
+
+        </div>
+
+        <!-- EXPIRED -->
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-6">
+
+          <p class="text-red-600 font-semibold">
+            Expired Products
+          </p>
+
+          <h2 id="reportExpired" class="text-4xl font-bold mt-3 text-red-700">
+
+            0
+
+          </h2>
+
+        </div>
+
+        <!-- LOW STOCK -->
+        <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6">
+
+          <p class="text-orange-600 font-semibold">
+            Low Stock
+          </p>
+
+          <h2 id="reportLowStock" class="text-4xl font-bold mt-3 text-orange-700">
+
+            0
+
+          </h2>
+
+        </div>
+
+        <!-- REVENUE -->
+        <div class="bg-green-50 border border-green-200 rounded-2xl p-6">
+
+          <p class="text-green-600 font-semibold">
+            Revenue
+          </p>
+
+          <h2 id="reportRevenue" class="text-4xl font-bold mt-3 text-green-700">
+
+            ₹0
+
+          </h2>
+
+        </div>
+
+      </div>
+
+      <!-- REPORT TABLES -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+        <!-- SUPPLIER REPORT -->
+        <div class="border rounded-2xl overflow-hidden">
+
+          <div class="bg-blue-600 text-white p-4">
+
+            <h3 class="text-2xl font-bold">
+              Supplier Report
+            </h3>
+
+          </div>
+
+          <div class="overflow-auto">
+
+            <table class="min-w-full text-center">
+
+              <thead class="bg-gray-100">
+
+                <tr class="searchable-row">
+
+                  <th class="p-3">Supplier</th>
+                  <th class="p-3">Products</th>
+                  <th class="p-3">Stock</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="supplierReportTable">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+        <!-- LOW STOCK REPORT -->
+        <div class="border rounded-2xl overflow-hidden">
+
+          <div class="bg-orange-500 text-white p-4">
+
+            <h3 class="text-2xl font-bold">
+              Low Stock Report
+            </h3>
+
+          </div>
+
+          <div class="overflow-auto">
+
+            <table class="min-w-full text-center">
+
+              <thead class="bg-gray-100">
+
+                <tr class="searchable-row">
+
+                  <th class="p-3">Product</th>
+                  <th class="p-3">Stock</th>
+                  <th class="p-3">Status</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="lowStockReportTable">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SECOND ROW -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6">
+
+        <!-- EXPIRY REPORT -->
+        <div class="border rounded-2xl overflow-hidden">
+
+          <div class="bg-red-500 text-white p-4">
+
+            <h3 class="text-2xl font-bold">
+              Expiry Report
+            </h3>
+
+          </div>
+
+          <div class="overflow-auto">
+
+            <table class="min-w-full text-center">
+
+              <thead class="bg-gray-100">
+
+                <tr>
+
+                  <th class="p-3">Product</th>
+                  <th class="p-3">Expiry</th>
+                  <th class="p-3">Status</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="expiryReportTable">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+      <!-- INVOICE REPORT -->
+
+      <div class="border rounded-2xl overflow-hidden mt-6">
+
+        <div class="bg-purple-500 text-white p-4">
+
+          <h3 class="text-2xl font-bold">
+            Invoice Report
+          </h3>
+
+        </div>
+
+        <div class="overflow-auto">
+
+          <table class="min-w-full text-center">
+
+            <thead class="bg-gray-100">
+
+              <tr>
+
+                <th class="p-3">Invoice No</th>
+
+                <th class="p-3">Product</th>
+
+                <th class="p-3">Supplier</th>
+
+                <th class="p-3">Quantity</th>
+
+                <th class="p-3">Amount</th>
+
+                <th class="p-3">Date</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="invoiceReportTable">
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- ================= SETTINGS SECTION ================= -->
+
+    <section id="settingsSection" class="hidden mt-8 bg-white rounded-2xl shadow p-6 space-y-6">
+
+      <!-- TITLE -->
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold">
+          ⚙️ Settings
+        </h2>
+      </div>
+
+      <!-- ================= ADVANCED APP APPEARANCE ================= -->
+
+      <div class="border rounded-3xl p-6 bg-gradient-to-br from-gray-50 to-gray-100 shadow-lg">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between mb-6">
+
+          <div>
+            <h3 class="text-2xl font-bold flex items-center gap-2">
+               App Appearance
+            </h3>
+
+            <p class="text-gray-500 text-sm mt-1">
+              Customize your inventory dashboard appearance
+            </p>
+          </div>
+
+          <!-- LIVE MODE STATUS -->
+          <span id="themeStatus" class="px-4 py-2 rounded-full text-sm font-semibold bg-green-100 text-green-700">
+            Light Mode
+          </span>
+
+        </div>
+
+        <!-- SETTINGS GRID -->
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6">
+
+          <!-- DARK MODE CARD -->
+          <div class="bg-white rounded-2xl border p-5 hover:shadow-xl transition duration-300">
+
+            <div class="flex justify-between items-center mb-4">
+
+              <div>
+                <h4 class="font-bold text-lg">
+                  🌙 Dark Mode
+                </h4>
+
+                <p class="text-sm text-gray-500">
+                  Switch dashboard theme
+                </p>
+              </div>
+
+              <!-- TOGGLE -->
+              <label class="relative inline-flex items-center cursor-pointer">
+
+                <input type="checkbox" id="darkModeToggle" class="sr-only peer" onchange="toggleDarkMode()">
+
+                <div class="w-14 h-7 bg-gray-300 rounded-full peer
+            peer-checked:bg-black transition-all">
+
+                </div>
+
+                <div class="absolute left-1 top-1 bg-white w-5 h-5 rounded-full transition-all
+            peer-checked:translate-x-7">
+
+                </div>
+
+              </label>
+
+            </div>
+
+          </div>
+
+          <!-- THEME COLOR -->
+          <div class="bg-white rounded-2xl border p-5 hover:shadow-xl transition duration-300">
+
+            <h4 class="font-bold text-lg mb-2">
+               Theme Color
+            </h4>
+
+            <p class="text-sm text-gray-500 mb-4">
+              Select dashboard primary color
+            </p>
+
+            <input type="color" id="themeColor" onchange="changeThemeColor()"
+              class="w-full h-14 rounded-xl border cursor-pointer">
+
+            <!-- PREVIEW -->
+            <div class="mt-4 flex gap-3">
+
+              <div class="w-10 h-10 rounded-full bg-blue-500"></div>
+              <div class="w-10 h-10 rounded-full bg-green-500"></div>
+              <div class="w-10 h-10 rounded-full bg-red-500"></div>
+              <div class="w-10 h-10 rounded-full bg-purple-500"></div>
+
+            </div>
+
+          </div>
+
+          <!-- FONT SIZE -->
+          <div class="bg-white rounded-2xl border p-5 hover:shadow-xl transition duration-300">
+
+            <h4 class="font-bold text-lg mb-2">
+              Font Size
+            </h4>
+
+            <p class="text-sm text-gray-500 mb-4">
+              Adjust dashboard text size
+            </p>
+
+            <select id="fontSize" onchange="changeFontSize()" class="w-full border p-3 rounded-xl">
+
+              <option value="14px">Small</option>
+              <option value="16px" selected>Medium</option>
+              <option value="18px">Large</option>
+              <option value="20px">Extra Large</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <!-- LIVE PREVIEW -->
+        <div class="mt-8 bg-white rounded-2xl border p-6">
+
+          <h4 class="font-bold text-lg mb-4">
+             Live Preview
+          </h4>
+
+          <div class="theme-bg text-white rounded-2xl p-5 shadow-lg">
+
+            <h2 class="text-2xl font-bold">
+              Inventory Dashboard
+            </h2>
+
+            <p class="mt-2 opacity-90">
+              This is how your selected theme will look.
+            </p>
+
+            <button class="mt-4 bg-white text-black px-4 py-2 rounded-xl font-semibold">
+              Preview Button
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ================= ADVANCED INVENTORY SETTINGS ================= -->
+
+      <div class="border rounded-3xl p-6 bg-white shadow-lg">
+
+        <!-- HEADER -->
+        <div class="mb-6">
+
+          <h3 class="text-2xl font-bold flex items-center gap-2">
+             Inventory Settings
+          </h3>
+
+          <p class="text-gray-500 mt-1">
+            Manage stock alerts, expiry tracking, and tax settings
+          </p>
+
+        </div>
+
+        <!-- SETTINGS GRID -->
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6">
+
+          <!-- LOW STOCK -->
+          <div class="border rounded-2xl p-5 hover:shadow-xl transition duration-300">
+
+            <div class="flex items-center gap-3 mb-4">
+
+              <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center text-2xl">
+                📉
+              </div>
+
+              <div>
+                <h4 class="font-bold text-lg">
+                  Low Stock Limit
+                </h4>
+
+                <p class="text-sm text-gray-500">
+                  Alert when stock becomes low
+                </p>
+              </div>
+
+            </div>
+
+            <input type="number" id="lowStockLimit" placeholder="Example: 5" min="1"
+              class="w-full border p-3 rounded-xl focus:ring-2 focus:ring-red-400 outline-none">
+
+          </div>
+
+          <!-- EXPIRY ALERT -->
+          <div class="border rounded-2xl p-5 hover:shadow-xl transition duration-300">
+
+            <div class="flex items-center gap-3 mb-4">
+
+              <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center text-2xl">
+                ⏳
+              </div>
+
+              <div>
+                <h4 class="font-bold text-lg">
+                  Expiry Alert Days
+                </h4>
+
+                <p class="text-sm text-gray-500">
+                  Notify before product expiry
+                </p>
+              </div>
+
+            </div>
+
+            <input type="number" id="expiryAlertDays" placeholder="Example: 7" min="1"
+              class="w-full border p-3 rounded-xl focus:ring-2 focus:ring-yellow-400 outline-none">
+
+          </div>
+
+          <!-- GST -->
+          <div class="border rounded-2xl p-5 hover:shadow-xl transition duration-300">
+
+            <div class="flex items-center gap-3 mb-4">
+
+              <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-2xl">
+                💰
+              </div>
+
+              <div>
+                <h4 class="font-bold text-lg">
+                  GST Percentage
+                </h4>
+
+                <p class="text-sm text-gray-500">
+                  Apply tax to invoices
+                </p>
+              </div>
+
+            </div>
+
+            <div class="relative">
+
+              <input type="number" id="gstSetting" placeholder="18" min="0" max="100"
+                class="w-full border p-3 rounded-xl focus:ring-2 focus:ring-green-400 outline-none">
+
+              <span class="absolute right-4 top-3 text-gray-400 font-semibold">
+                %
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <div class="mt-8 flex justify-end">
+
+          <button onclick="saveInventorySettings()"
+            class="theme-bg text-white px-6 py-3 rounded-2xl shadow-lg hover:scale-105 transition duration-300">
+
+            Save Inventory Settings
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ================= ADVANCED NOTIFICATION SETTINGS ================= -->
+
+      <div class="border rounded-3xl p-6 bg-white shadow-lg">
+
+        <!-- HEADER -->
+        <div class="mb-6">
+
+          <h3 class="text-2xl font-bold flex items-center gap-2">
+             Notification Settings
+          </h3>
+
+          <p class="text-gray-500 mt-1">
+            Manage inventory alerts and dashboard notifications
+          </p>
+
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- LOW STOCK -->
+          <div class="border rounded-2xl p-5 hover:shadow-lg transition duration-300">
+
+            <div class="flex justify-between items-center">
+
+              <div>
+
+                <h4 class="font-bold text-lg">
+                   Low Stock Alerts
+                </h4>
+
+                <p class="text-sm text-gray-500 mt-1">
+                  Notify when stock quantity is low
+                </p>
+
+              </div>
+
+              <label class="relative inline-flex items-center cursor-pointer">
+
+                <input type="checkbox" id="lowStockNotification" class="sr-only peer">
+
+                <div class="w-14 h-7 bg-gray-300 rounded-full
+            peer peer-checked:bg-green-500 transition-all">
+
+                </div>
+
+                <div class="absolute left-1 top-1 bg-white
+            w-5 h-5 rounded-full transition-all
+            peer-checked:translate-x-7">
+
+                </div>
+
+              </label>
+
+            </div>
+
+          </div>
+
+          <!-- EXPIRY -->
+          <div class="border rounded-2xl p-5 hover:shadow-lg transition duration-300">
+
+            <div class="flex justify-between items-center">
+
+              <div>
+
+                <h4 class="font-bold text-lg">
+                   Expiry Alerts
+                </h4>
+
+                <p class="text-sm text-gray-500 mt-1">
+                  Notify before products expire
+                </p>
+
+              </div>
+
+              <label class="relative inline-flex items-center cursor-pointer">
+
+                <input type="checkbox" id="expiryNotification" class="sr-only peer">
+
+                <div class="w-14 h-7 bg-gray-300 rounded-full
+            peer peer-checked:bg-yellow-500 transition-all">
+
+                </div>
+
+                <div class="absolute left-1 top-1 bg-white
+            w-5 h-5 rounded-full transition-all
+            peer-checked:translate-x-7">
+
+                </div>
+
+              </label>
+
+            </div>
+
+          </div>
+
+          <!-- DAILY SALES -->
+          <div class="border rounded-2xl p-5 hover:shadow-lg transition duration-300">
+
+            <div class="flex justify-between items-center">
+
+              <div>
+
+                <h4 class="font-bold text-lg">
+                   Daily Sales Alerts
+                </h4>
+
+                <p class="text-sm text-gray-500 mt-1">
+                  Receive daily sales notifications
+                </p>
+
+              </div>
+
+              <label class="relative inline-flex items-center cursor-pointer">
+
+                <input type="checkbox" id="dailySalesNotification" class="sr-only peer">
+
+                <div class="w-14 h-7 bg-gray-300 rounded-full
+            peer peer-checked:bg-blue-500 transition-all">
+
+                </div>
+
+                <div class="absolute left-1 top-1 bg-white
+            w-5 h-5 rounded-full transition-all
+            peer-checked:translate-x-7">
+
+                </div>
+
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <div class="mt-8 flex justify-end">
+
+          <button onclick="saveNotificationSettings()"
+            class="theme-bg text-white px-6 py-3 rounded-2xl shadow-lg hover:scale-105 transition duration-300">
+
+             Save Notification Settings
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- BACKUP & RESTORE -->
+      <div class="border rounded-2xl p-5">
+
+        <h3 class="text-xl font-semibold mb-4">
+           Backup & Restore
+        </h3>
+
+        <div class="flex flex-wrap gap-4">
+
+          <button onclick="exportData()" class="bg-green-600 text-white px-5 py-3 rounded-xl">
+            Export Data
+          </button>
+
+          <label class="bg-yellow-500 text-white px-5 py-3 rounded-xl cursor-pointer">
+
+            Import Data
+
+            <input type="file" hidden id="importFile" onchange="importData(event)">
+          </label>
+
+          <button onclick="backupSystem()" class="bg-purple-600 text-white px-5 py-3 rounded-xl">
+            Backup Now
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+    </section>
+
+
+  </main>
+
+
+
+  <!-- ================= PRODUCT MODAL ================= -->
+
+  <div id="productModal"
+    class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+
+    <div class="bg-white w-full max-w-5xl  rounded-3xl shadow-2xl  p-4 sm:p-6 lg:p-8  max-h-[90vh] overflow-y-auto">
+
+      <!-- HEADER -->
+      <div class="flex justify-between items-center mb-8">
+
+        <div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold">
+             Add Product
+          </h2>
+
+          <p class="text-gray-500 mt-1">
+            Add new product to inventory
+          </p>
+
+        </div>
+
+        <!-- CLOSE -->
+        <button onclick="closeProductModal()" class="text-red-500 text-4xl font-bold hover:text-red-700">
+
+          &times;
+
+        </button>
+
+      </div>
+
+      <!-- FORM -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        <!-- PRODUCT NAME -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Product Name
+          </label>
+
+          <input type="text" id="name" placeholder="Product Name"
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+        </div>
+
+        <!-- CATEGORY -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Category
+          </label>
+
+          <select id="category" class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Select Category
+            </option>
+
+            <option>Groceries</option>
+            <option>Bakery</option>
+            <option>Beverages</option>
+            <option>Snacks</option>
+            <option>Dairy Products</option>
+            <option>Frozen Foods</option>
+            <option>Fruits & Vegetables</option>
+            <option>Personal Care</option>
+            <option>Household Items</option>
+            <option>Stationery</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Kitchen Items</option>
+            <option>Pet Supplies</option>
+            <option>Health & Wellness</option>
+
+          </select>
+
+        </div>
+
+        <!-- SUPPLIER -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Supplier Name
+          </label>
+
+          <select id="supplier" class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Select Supplier
+            </option>
+
+            <option>Fresh Farm Traders</option>
+
+            <option>Metro Supply Hub</option>
+
+            <option>Green Basket Distributors</option>
+
+            <option>Amul Distributors</option>
+
+            <option>Cool Drinks Distributors</option>
+
+            <option>Daily Harvest Supply</option>
+
+            <option>Crunchy Snacks Supply</option>
+
+            <option>Home Care Wholesale</option>
+
+          </select>
+
+        </div>
+
+        <!-- PRICE -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Price
+          </label>
+
+          <input type="number" id="price" placeholder="Price"
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+        </div>
+
+        <!-- GST -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            GST %
+          </label>
+
+          <input type="number" id="gst" placeholder="GST %"
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+        </div>
+
+        <!-- QUANTITY -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Quantity
+          </label>
+
+          <input type="number" id="quantity" placeholder="Quantity"
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+        </div>
+
+        <!-- UNIT -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Unit
+          </label>
+
+          <select id="unit" class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+
+            <option value="">
+              Select Unit
+            </option>
+
+            <option>kg</option>
+            <option>g</option>
+            <option>mg</option>
+            <option>ltr</option>
+            <option>ml</option>
+            <option>pcs</option>
+            <option>box</option>
+            <option>pack</option>
+            <option>dozen</option>
+            <option>bottle</option>
+            <option>can</option>
+            <option>bag</option>
+            <option>meter</option>
+            <option>cm</option>
+            <option>inch</option>
+            <option>pair</option>
+            <option>set</option>
+
+          </select>
+
+        </div>
+
+        <!-- MFD -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Manufacturing Date
+          </label>
+
+          <input type="date" id="mfd"
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+        </div>
+
+        <!-- EXPIRY -->
+        <div>
+
+          <label class="font-semibold block mb-2">
+            Expiry Date
+          </label>
+
+          <input type="date" id="expiry"
+            class="w-full border p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" />
+
+        </div>
+
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="flex flex-col sm:flex-row gap-4 mt-8">
+
+        <button onclick="addProduct()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl">
+
+          Save Product
+
+        </button>
+
+        <button onclick="closeProductModal()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+
+  <!-- CHART JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- JS BARCODE -->
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <!-- HTML2PDF JS -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- SCRIPT -->
+
+  <script src="./Assets/Js/app.js"></script>
+  <script>
+
+    function showSection(sectionId, button) {
+
+      // HIDE SECTIONS
+      document.querySelectorAll("main section")
+        .forEach(section => {
+          section.classList.add("hidden");
+        });
+
+      // SHOW SECTION
+      document.getElementById(sectionId)
+        .classList.remove("hidden");
+
+      // ACTIVE SIDEBAR
+      document.querySelectorAll(".sidebar-btn")
+        .forEach(btn => {
+
+          btn.classList.remove(
+            "bg-yellow-100",
+            "text-black"
+          );
+        });
+
+      if (button) {
+
+        button.classList.add(
+          "bg-yellow-100",
+          "text-black"
+        );
+      }
+
+      // MOBILE AUTO CLOSE
+      if (window.innerWidth < 1024) {
+
+        document.getElementById("sidebar")
+          .classList.add("-translate-x-full");
+      }
+
+      // REPORTS
+      if (sectionId === "reportsSection") {
+
+        loadReports();
+      }
+    }
+    // ================= MOBILE SIDEBAR =================
+
+    function toggleSidebar() {
+
+      document
+        .getElementById("sidebar")
+        .classList.toggle("-translate-x-full");
+    }
+
+  </script>
+
+</body>
+
+</html>
